@@ -21,13 +21,9 @@ final class MonitorViewModel: ObservableObject {
     @Published var isRunning = false {
         didSet { isRunning ? start() : stop() }
     }
-    @Published var thresholdPercent: Double = 75 {
-            didSet {
-                if abs(preferences.confidenceThreshold - thresholdPercent) > .ulpOfOne {
-                    preferences.confidenceThreshold = thresholdPercent
-                }
-            }
-        }
+    // ponytail: one-way mirror of preferences.confidenceThreshold. A write-back here ping-ponged two
+    // slider values forever through the async sink below (main thread pegged, memory growing).
+    @Published private(set) var thresholdPercent: Double = 75
     let live = LiveStats()
     @Published private(set) var lastDetectionDate: Date?
 
