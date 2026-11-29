@@ -61,12 +61,12 @@ Detections a few seconds apart are grouped into one **episode**. Streaks and bit
 
 ### Sensitivity
 
-**Settings › Detection** has a slider from Relaxed to Strict, 75 by default. It sets how sure the model must be before a frame counts as biting:
+**Settings › Detection** has a slider from Relaxed to Strict, 90 by default. It sets how sure the model must be before a frame counts as biting:
 
 | Setting | Behavior |
 |-----------|----------|
 | **Lower** | Catches bites a little earlier, with more false alerts from hand-to-mouth gestures |
-| **75 (default)** | Recommended everyday setting |
+| **90 (default)** | Recommended everyday setting |
 | **Higher** | Fewer false alerts, but quick bites may be missed |
 
 Tune it based on lighting, distance to the camera, and how early you want alerts. The live signal meter in the menu bar panel shows the model's score next to your setting.

@@ -62,7 +62,7 @@ final class AppPreferences: ObservableObject {
         if defaults.object(forKey: StorageKey.threshold) != nil {
             confidenceThreshold = defaults.double(forKey: StorageKey.threshold)
         } else {
-            confidenceThreshold = 75
+            confidenceThreshold = 90
         }
 
         if defaults.object(forKey: StorageKey.muteAlerts) != nil {
